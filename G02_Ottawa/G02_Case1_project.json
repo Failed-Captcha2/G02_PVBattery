@@ -1,0 +1,99 @@
+{
+  "site": {
+    "name": "G02 Ottawa",
+    "lat": 45.32,
+    "lon_west": 75.67,
+    "std_meridian_west": 75,
+    "albedo": 0.2
+  },
+  "module": {
+    "name": "M-550",
+    "p_stc_w": 550,
+    "voc_v": 49.9,
+    "vmp_v": 41.9,
+    "gamma_p_pct": -0.35,
+    "beta_voc_pct": -0.27,
+    "gamma_vmp_pct": -0.35,
+    "noct_c": 45,
+    "length_m": 2.278,
+    "width_m": 1.134
+  },
+  "inverter": {
+    "name": "INV-5000",
+    "p_ac_kw": 5000,
+    "count": 1,
+    "eff_pct": 97.5,
+    "vdc_max_v": 1500,
+    "mppt_min_v": 850,
+    "mppt_max_v": 1300
+  },
+  "array": {
+    "modules_per_string": 25,
+    "strings": 473,
+    "mounting": "fixed",
+    "tilt_deg": 30,
+    "azimuth_deg": 0,
+    "shade_free_start": "09:00",
+    "shade_free_end": "15:00",
+    "t_min_c": -32,
+    "t_cell_max_c": 70,
+    "land_allowance_pct": 15,
+    "tracker_rmax_deg": 60,
+    "tracker_gcr": 0.35
+  },
+  "losses": {
+    "soiling_pct": 2,
+    "mismatch_pct": 2,
+    "dc_wiring_pct": 2,
+    "nameplate_pct": 1,
+    "ac_wiring_pct": 1,
+    "transformer_pct": 1,
+    "availability_pct": 99
+  },
+  "grid": {
+    "poi_limit_kw": 10000,
+    "revenue_mode": "flat",
+    "flat_price_cad_per_mwh": 85,
+    "curtail_negative": "no"
+  },
+  "battery": {
+    "enabled": "no",
+    "coupling": "ac",
+    "power_kw": 2000,
+    "energy_kwh": 8000,
+    "rte_pct": 87,
+    "soc_min_pct": 5,
+    "soc_max_pct": 95,
+    "soc_init_pct": 50,
+    "grid_charging": "yes",
+    "strategy": "combined",
+    "dispatch": "rule",
+    "arb_hours": 0,
+    "wear_cad_per_mwh": 5,
+    "capacity_enabled": "yes",
+    "capacity_start_h": 16,
+    "capacity_end_h": 20,
+    "capacity_months": "Jan,Feb,Jun,Jul,Aug,Dec",
+    "capacity_cad_per_kw_yr": 80,
+    "cost_cad_per_kwh": 250,
+    "cost_cad_per_kw": 150,
+    "om_cad_per_kw_yr": 12,
+    "fade_pct": 2,
+    "replace_year": 0,
+    "replace_cad_per_kwh": 150
+  },
+  "financial": {
+    "capex_cad_per_wdc": 1.2,
+    "capex_cad_per_wac": 0.25,
+    "om_cad_per_kwdc_yr": 20,
+    "discount_pct": 6,
+    "life_yr": 25,
+    "degradation_pct": 0.5,
+    "price_cad_per_mwh": 85
+  },
+  "model": {
+    "sky": "perez",
+    "temp": "noct",
+    "iam": "ashrae"
+  }
+}
