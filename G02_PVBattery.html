@@ -332,7 +332,7 @@ footer {
   font-weight: bold;
   color: #145d42;
 }
-[hidden]{display:none!important}.chart:not([hidden]){height:auto;min-height:180px;display:block;background:white;padding:10px}.chart svg{width:100%;height:auto}.chart .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px}#messages{white-space:pre-wrap}button:disabled{opacity:.5;cursor:not-allowed}
+[hidden]{display:none!important}.chart:not([hidden]){height:auto;min-height:180px;display:block;background:white;padding:10px}.chart svg{width:100%;height:auto}.chart .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px}#messages{white-space:pre-wrap}#page16 .scroll{max-height:72vh;overflow:auto;border:1px solid #e0e9e3}#methodTable{min-width:1650px}#methodTable td{white-space:pre-line;vertical-align:top}#methodTable thead th{position:sticky;top:0;z-index:1}#methodTable th:nth-child(1),#methodTable td:nth-child(1){min-width:150px}#methodTable th:nth-child(2),#methodTable td:nth-child(2){min-width:110px}#methodTable th:nth-child(3),#methodTable td:nth-child(3){min-width:150px}#methodTable th:nth-child(4),#methodTable td:nth-child(4){min-width:540px}#methodTable th:nth-child(5),#methodTable td:nth-child(5){min-width:150px}#methodTable th:nth-child(6),#methodTable td:nth-child(6){min-width:260px}#methodTable th:nth-child(7),#methodTable td:nth-child(7){min-width:200px}#page16 .rulelist>li{margin:14px 0}#page16 .rulelist table{border:1px solid #e0e9e3;margin:8px 0}#page16 .rulelist td,#page16 .rulelist th{border:1px solid #e0e9e3;padding:6px 8px}#page16 .rulelist .secrow td{background:#f4f8f5;font-weight:bold}#page16 .rulelist .lines{margin:6px 0 6px 0}button:disabled{opacity:.5;cursor:not-allowed}
 
 .toolbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.uploadbox{display:grid;gap:6px;padding:12px;border:1px solid #dbe5df;border-radius:8px;min-width:0}.uploadbox label{font-weight:650}.uploadbox input{max-width:100%}.uploadbox small{overflow-wrap:anywhere}.uploadactions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 </style>
@@ -1210,12 +1210,13 @@ footer {
 <section class="page" id="page16">
 <h1>Methodology</h1>
 <div class="scroll">
-<table>
+<table id="methodTable">
 <thead>
 <tr>
 <th>Model</th>
 <th>Outputs</th>
 <th>Inputs</th>
+<th>Equations</th>
 <th>Source</th>
 <th>Why</th>
 <th>Limits</th>
@@ -1229,9 +1230,11 @@ footer {
 <td></td>
 <td></td>
 <td></td>
+<td></td>
 </tr>
 <tr>
 <td>Irradiance on array</td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -1245,9 +1248,11 @@ footer {
 <td></td>
 <td></td>
 <td></td>
+<td></td>
 </tr>
 <tr>
 <td>DC power and losses</td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -1261,9 +1266,11 @@ footer {
 <td></td>
 <td></td>
 <td></td>
+<td></td>
 </tr>
 <tr>
 <td>Row spacing and land</td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -1277,9 +1284,11 @@ footer {
 <td></td>
 <td></td>
 <td></td>
+<td></td>
 </tr>
 <tr>
 <td>Export limit and curtailment</td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -1293,9 +1302,11 @@ footer {
 <td></td>
 <td></td>
 <td></td>
+<td></td>
 </tr>
 <tr>
 <td>Battery operating rule</td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -1309,9 +1320,11 @@ footer {
 <td></td>
 <td></td>
 <td></td>
+<td></td>
 </tr>
 <tr>
 <td>LCOE, LCOS and NPV</td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -1322,7 +1335,72 @@ footer {
 </table>
 </div>
 <h2>Battery operating rule</h2>
-<p></p>
+<ol class="rulelist">
+<li><strong>Obtain required variables: </strong>
+<div class="scroll"><table>
+<tr><th>variable</th><th>definition</th><th>source</th></tr>
+<tr class="secrow"><td colspan="3">Common variables</td></tr>
+<tr><td>PV</td><td>pv output</td><td>O-35</td></tr>
+<tr><td>p</td><td>Hour’s price</td><td>I-47</td></tr>
+<tr><td>L</td><td>Export limit</td><td>I-43</td></tr>
+<tr><td>S, S_min, S_max</td><td>Stored energy, minimum stored energy, maximum stored energy</td><td>I-53,I-54,I-55</td></tr>
+<tr><td>P</td><td>Battery power rating</td><td>I-50</td></tr>
+<tr><td>η</td><td>Battery efficiency</td><td>√RTE, RTE = I-52</td></tr>
+<tr><td>c</td><td>Room for battery to charge</td><td>(S_max – S)/ η</td></tr>
+<tr><td>d</td><td>Room for battery to discharge while maintaining capacity window floor</td><td>(S − S_floor) × η, where S_floor = S_res before window hours and S_min otherwise</td></tr>
+<tr><td>s</td><td>Surplus generated PV power</td><td>PV-L</td></tr>
+<tr class="secrow"><td colspan="3">Capacity Service dependant variables (skip if I-61= no)</td></tr>
+<tr><td>w_s, w_e</td><td>Capacity window start, end hours</td><td>I-62</td></tr>
+<tr><td>N</td><td>Capacity window length</td><td>w_e – w_s</td></tr>
+<tr><td>P_q</td><td>Qualified hourly capacity </td><td>min(P, (S_max − S_min) × η ÷ N),</td></tr>
+<tr><td>S_res</td><td>Energy that needs to be stored before capacity window</td><td>S_min + P_q × N ÷ η</td></tr>
+<tr><td>c_res</td><td>amount of charge required to bring S to S_res</td><td>c_res = , (S_res − S)/η</td></tr>
+<tr class="secrow"><td colspan="3">Arbitrage dependent variables (skip if I-57 = surplus)</td></tr>
+<tr><td>W</td><td>Price of battery wear</td><td>I-60</td></tr>
+<tr><td>K</td><td>Number of charge/discharge hours</td><td>I-59</td></tr>
+</table></div></li>
+<li><strong>Analyze prices at the start of the day (skip if I-57 = surplus)</strong>
+<ol>
+<li>Rank hours of day by price, excluding capacity window hours if offering I-61=yes</li>
+<li>Pair kth cheapest hour with kth most expensive hour, make at most K pairs</li>
+<li>Check each pair satisfies p_high × RTE − p_low &gt; W, exclude any pairs that do not satisfy this</li>
+<li>For each remaining pair, designate the high-price hour as a planned discharging hour and the low-price hour as a planned charging hour</li>
+</ol></li>
+<li><strong>Determine outputs </strong>
+<p class="lines">I-46 = curtail PV when price is negative<br>I-56 = allow charging from the grid<br>I-57 = services; <strong>s</strong>urplus or <strong>c</strong>ombined (surplus + arbitrage)<br>I-61 = offer evening capacity service<br>h = current hour (CH =designated charging hour, DH = designated discharging hour, W= capacity window hours, R= before capacity window hours)</p>
+<p class="lines">read the table in order; when a row is reached with all inputs satisfied, use that row to determine outputs, then move to step 4.</p>
+<div class="scroll"><table>
+<tr><th></th><th colspan="7">Inputs</th><th colspan="5">Outputs</th></tr>
+<tr><th>#</th><th>I-57</th><th>I-61</th><th>h</th><th>s</th><th>p</th><th>I-56</th><th>I-46</th><th>PV_B</th><th>PV_G</th><th>PV_C</th><th>G_B</th><th>B_G</th></tr>
+<tr><td>1</td><td>s</td><td>x</td><td>x</td><td>x</td><td>&lt;0</td><td>n</td><td>n</td><td>min(PV,c,P)</td><td>min(L, PV−PV_B)</td><td>PV−PV_G−PV_B</td><td>0</td><td>0</td></tr>
+<tr><td>2</td><td>s</td><td>x</td><td>x</td><td>x</td><td>&lt;0</td><td>y</td><td>n</td><td>min(PV,c,P)</td><td>min(L, PV−PV_B)</td><td>PV−PV_G−PV_B</td><td>min(c,P)−PV_B</td><td>0</td></tr>
+<tr><td>3</td><td>s</td><td>x</td><td>x</td><td>x</td><td>&lt;0</td><td>n</td><td>y</td><td>min(PV,c,P)</td><td>0</td><td>PV−PV_B</td><td>0</td><td>0</td></tr>
+<tr><td>4</td><td>s</td><td>x</td><td>x</td><td>x</td><td>&lt;0</td><td>y</td><td>y</td><td>min(PV,c,P)</td><td>0</td><td>PV−PV_B</td><td>min(c,P)−PV_B</td><td>0</td></tr>
+<tr><td>5</td><td>s</td><td>x</td><td>x</td><td>&gt;0</td><td>≥0</td><td>x</td><td>x</td><td>min(s,c,P)</td><td>L</td><td>s−PV_B</td><td>0</td><td>0</td></tr>
+<tr><td>6</td><td>s</td><td>y</td><td>W</td><td>≤0</td><td>≥0</td><td>x</td><td>x</td><td>0</td><td>PV</td><td>0</td><td>0</td><td>min(P_q,d,−s)</td></tr>
+<tr><td>7</td><td>s</td><td>y</td><td>R</td><td>≤0</td><td>≥0</td><td>n</td><td>x</td><td>min(PV,P,c_res)</td><td>PV−PV_B</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>8</td><td>s</td><td>y</td><td>R</td><td>≤0</td><td>≥0</td><td>y</td><td>x</td><td>min(PV,P,c_res)</td><td>PV−PV_B</td><td>0</td><td>min(P,c_res)−PV_B</td><td>0</td></tr>
+<tr><td>9</td><td>s</td><td>x</td><td>x</td><td>≤0</td><td>≥0</td><td>x</td><td>x</td><td>0</td><td>PV</td><td>0</td><td>0</td><td>min(−s,d,P)</td></tr>
+<tr><td>10</td><td>c</td><td>x</td><td>CH</td><td>x</td><td>&lt;0</td><td>y</td><td>y</td><td>min(PV,c,P)</td><td>0</td><td>PV−PV_B</td><td>min(c,P)−PV_B</td><td>0</td></tr>
+<tr><td>11</td><td>c</td><td>x</td><td>CH</td><td>x</td><td>&lt;0</td><td>y</td><td>n</td><td>min(PV,c,P)</td><td>min(L, PV−PV_B)</td><td>PV−PV_G−PV_B</td><td>min(c,P)−PV_B</td><td>0</td></tr>
+<tr><td>12</td><td>c</td><td>x</td><td>CH</td><td>x</td><td>&lt;0</td><td>n</td><td>y</td><td>min(PV,c,P)</td><td>0</td><td>PV−PV_B</td><td>0</td><td>0</td></tr>
+<tr><td>13</td><td>c</td><td>x</td><td>CH</td><td>x</td><td>&lt;0</td><td>n</td><td>n</td><td>min(PV,c,P)</td><td>min(L, PV−PV_B)</td><td>PV−PV_G−PV_B</td><td>0</td><td>0</td></tr>
+<tr><td>14</td><td>c</td><td>x</td><td>not CH</td><td>x</td><td>&lt;0</td><td>x</td><td>y</td><td>min(PV,c,P)</td><td>0</td><td>PV−PV_B</td><td>0</td><td>0</td></tr>
+<tr><td>15</td><td>c</td><td>x</td><td>not CH</td><td>x</td><td>&lt;0</td><td>x</td><td>n</td><td>min(PV,c,P)</td><td>min(L, PV−PV_B)</td><td>PV−PV_G−PV_B</td><td>0</td><td>0</td></tr>
+<tr><td>16</td><td>c</td><td>x</td><td>CH</td><td>&gt;0</td><td>≥0</td><td>y</td><td>x</td><td>min(s,c,P)</td><td>L</td><td>s−PV_B</td><td>min(c,P)−PV_B</td><td>0</td></tr>
+<tr><td>17</td><td>c</td><td>x</td><td>CH</td><td>&gt;0</td><td>≥0</td><td>n</td><td>x</td><td>min(s,c,P)</td><td>L</td><td>s−PV_B</td><td>0</td><td>0</td></tr>
+<tr><td>18</td><td>c</td><td>x</td><td>CH</td><td>≤0</td><td>≥0</td><td>y</td><td>x</td><td>min(PV,c,P)</td><td>PV−PV_B</td><td>0</td><td>min(c,P)−PV_B</td><td>0</td></tr>
+<tr><td>19</td><td>c</td><td>x</td><td>CH</td><td>≤0</td><td>≥0</td><td>n</td><td>x</td><td>min(PV,c,P)</td><td>PV−PV_B</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>20</td><td>c</td><td>x</td><td>not CH</td><td>&gt;0</td><td>≥0</td><td>x</td><td>x</td><td>min(s,c,P)</td><td>L</td><td>s−PV_B</td><td>0</td><td>0</td></tr>
+<tr><td>21</td><td>c</td><td>x</td><td>DH</td><td>≤0</td><td>≥0</td><td>x</td><td>x</td><td>0</td><td>PV</td><td>0</td><td>0</td><td>min(d,P,−s)</td></tr>
+<tr><td>22</td><td>c</td><td>y</td><td>W</td><td>≤0</td><td>≥0</td><td>x</td><td>x</td><td>0</td><td>PV</td><td>0</td><td>0</td><td>min(P_q,d,−s)</td></tr>
+<tr><td>23</td><td>c</td><td>y</td><td>R</td><td>≤0</td><td>≥0</td><td>n</td><td>x</td><td>min(PV,P,c_res)</td><td>PV−PV_B</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>24</td><td>c</td><td>y</td><td>R</td><td>≤0</td><td>≥0</td><td>y</td><td>x</td><td>min(PV,P,c_res)</td><td>PV−PV_B</td><td>0</td><td>min(P,c_res)−PV_B</td><td>0</td></tr>
+<tr><td>25</td><td>c</td><td>x</td><td>x</td><td>≤0</td><td>≥0</td><td>x</td><td>x</td><td>0</td><td>PV</td><td>0</td><td>0</td><td>(idle)</td></tr>
+</table></div></li>
+<li><strong>Update Battery State of Charge for next hour</strong>
+<p class="lines">S_next = S + η × (pv_to_batt + grid_to_batt) − batt_to_grid ÷ η</p></li>
+</ol>
 </section>
 </main>
 </div>
@@ -1389,7 +1467,7 @@ $('#projectFile').addEventListener('change',async e=>{invalidate();try{let file=
 for(let kind of ['weather','market'])document.getElementById(kind).addEventListener('change',async e=>{invalidate();try{let file=e.target.files[0];if(!file)return;let rows=parseCSV(await file.text(),kind);if(kind==='weather')weather=rows;else market=rows;files[kind]=file.name;status();$('.notice').textContent=kind+' file loaded.'}catch(err){if(kind==='weather')weather=null;else market=null;files[kind]='';status();error(err)}});
 function updateDisabled(){const off=document.getElementById('battery.enabled').value==='no';for(const e of fields)if(e.name.startsWith('battery.')&&e.name!=='battery.enabled')e.disabled=off;} fields.forEach(e=>e.addEventListener('input',()=>{updateDisabled();invalidate();$('.notice').textContent='Inputs changed. Run simulation to update results.';}));$('#simulate').onclick=simulate;$('#save').onclick=()=>download('G02_project.json',JSON.stringify(readInputs(),null,2),'application/json');$('#export').onclick=()=>{if(!result)return;let keys='timestamp,sun_altitude_deg,sun_azimuth_deg,aoi_deg,poa_wm2,t_cell_c,p_dc_kw,p_ac_kw,p_clip_kw,pv_poi_kw,price_cad_per_mwh,export_limit_kw,pv_to_grid_kw,pv_to_batt_kw,clip_to_batt_kw,grid_to_batt_kw,batt_to_grid_kw,curtailed_kw,export_kw,soc_kwh'.split(',');download('G02_hourly.csv',keys.join(',')+'\n'+result.s.rows.map(r=>keys.map(k=>typeof r[k]==='number'?r[k].toFixed(6):r[k]).join(',')).join('\n'),'text/csv')};$('#page11 input').onchange=renderWeek;$('#export').disabled=true;
 fill('#page16',[
-['O05,O08,O35','Location, time','M3 A.1–A.3','Hourly solar geometry','Approximate equation of time; midpoint'],['O05,O08,O30','DNI,DHI,GHI, tilt','M3 3.9–3.13','Isotropic transposition','No dynamic shading'],['O05,O35','NOCT, POA, ambient','Quiz 3 formula sheet','Simple temperature model','No wind correction'],['O05–O09,O31','Rating, temperature, losses','M1 1.1,1.3; M2 2.1','Cascaded efficiencies','Constant loss factors'],['O01–O05,O10,O31','DC, AC rating, efficiency','M1 §5; M3 E.6','Hourly clipping','Constant inverter efficiency'],['O12–O14','Tilt, dimensions, window','M3 A.6','Winter solstice geometry','Flat land, fixed row design'],['O11,O36','Voltage, coefficients, extremes','M3 3.27,F.8','Conservative voltage window','Linear coefficients'],['O15,O16,O35','POI, limit, price','M1 §11; SAM grid','Energy balance','No feeder power flow'],['O17–O20','SOC, rating, RTE','M1 §10; SAM capacity','Energy conservation','Symmetric efficiency'],['O16–O23','Price, SOC, grid settings','M1 §10; SAM dispatch','Priority rule with paired price ranking','Hour-by-hour rule, day-ahead price pairs'],['O21,O23','Window, power, energy','M1 §10; SAM merchant','Duration qualification','Simplified accreditation'],['O24–O29,O34','Costs, revenue, lifetime','M2 2.13,2.17–2.21; SAM','Discounted cash flows','Later years rule dispatch'] ],1);
+['O05,O08,O35','Location, time','Declination δ = 23.45 sin[360(n − 81)/365]\nB = 360(n − 81)/364; E = 9.87 sin 2B − 7.53 cos B − 1.5 sin B (min)\nSolar time = clock time + [4(L_std − L_loc) + E]/60 h; H = 15(12 − solar time)\nsin α = cos φ cos δ cos H + sin φ sin δ\nγ = atan2(cos δ sin H, sin φ cos δ cos H − cos φ sin δ)','M3 A.1–A.3','Closed-form equations that need only the day number, latitude and longitude, so no ephemeris or library is required.','Approximate equation of time; midpoint'],['O05,O08,O30','DNI,DHI,GHI, tilt','cos θ = cos α cos(γs − γ) sin β + sin α cos β\nPOA = DNI·max(0, cos θ) + DHI(1 + cos β)/2 + ρ·GHI(1 − cos β)/2\nSingle-axis tracking (option): w = atan2(cos α sin γs, sin α), limited to ±w_max; β = |w|, γ = ±90°','M3 3.9–3.13','Isotropic-sky transposition uses the DNI, DHI and GHI already in the weather file plus the albedo input.','No dynamic shading'],['O05,O35','NOCT, POA, ambient','T_cell = T_amb + (NOCT − 20)·POA/800','Quiz 3 formula sheet','One-line NOCT model that needs only the datasheet NOCT and the ambient temperature in the weather file.','No wind correction'],['O05–O09,O31','Rating, temperature, losses','P_ideal = P_STC·POA/1000\nP_dc = P_ideal·[1 + γ_P(T_cell − 25)]\nThen × (1 − loss %) in turn for soiling, mismatch, DC wiring and nameplate','M1 1.1,1.3; M2 2.1','A linear temperature coefficient and constant percentage losses match the loss inputs, and the loss diagram can be built stage by stage.','Constant loss factors'],['O01–O05,O10,O31','DC, AC rating, efficiency','P_ac = min(η_inv·P_dc, P_ac,rated)\nClipped DC = max(0, P_dc − P_ac,rated/η_inv)\nThen × (1 − loss %) for AC wiring and transformer, and × availability % to give P_POI (pv_poi_kw)','M1 §5; M3 E.6','A constant-efficiency inverter with a hard AC cap is simple and gives the clipping loss directly.','Constant inverter efficiency'],['O12–O14','Tilt, dimensions, window','Gap = max over the shade-free window on 21 Dec of L sin β |cos(γs − γ_array)| / tan α\nPitch = L cos β + gap; GCR = L/pitch\nLand = N·W·pitch·(1 + allowance)/10 000 (ha)','M3 A.6','Sets the pitch so rows do not shade each other during the design window at the winter solstice; GCR and land follow from the pitch.','Flat land, fixed row design'],['O11,O36','Voltage, coefficients, extremes','V_oc,cold = V_oc[1 + β_Voc(T_min − 25)]\nV_mp,hot = V_mp[1 + γ_Vmp(T_cell,max − 25)]\nN_min = ⌈V_MPPT,min / V_mp,hot⌉\nN_max = ⌊min(V_dc,max / V_oc,cold, V_MPPT,max / V_mp,cold)⌋, with V_mp,cold taken at T_min','M3 3.27,F.8','Cold open-circuit voltage must stay below the inverter limit and hot MPP voltage above the MPPT minimum; the datasheet coefficients are linear.','Linear coefficients'],['O15,O16,O35','POI, limit, price','L = POI limit (or the hourly limit in the market file); L = 0 when price < 0 and curtailment at negative price is on\nPV only: curtailed = max(0, P_POI − L)\nWith battery: PV to grid = min(P_POI − PV to battery, L); curtailed = P_POI − PV to grid − PV to battery','M1 §11; SAM grid','Follows the spec\'s export limit; the battery can reduce curtailment only by absorbing PV that would exceed L.','No feeder power flow'],['O17–O20','SOC, rating, RTE','η = √RTE (loss split equally between charging and discharging)\nS_min = E·SOC_min; S_max = E·SOC_max\nS_next = S + η(PV to batt + grid to batt) − batt to grid/η (1 h steps)\nEquivalent full cycles = discharged energy/(S_max − S_min)','M1 §10; SAM capacity','Uses only the power, energy, efficiency and SOC inputs, and the energy balance closes in every hour.','Symmetric efficiency'],['O16–O23','Price, SOC, grid settings','Surplus, capacity window hours, optional arbitrage; step by step instructions','M1 §10; SAM dispatch','Simple priority rule: store PV that would be curtailed, protect the energy promised to the capacity window, and cycle for price only when the spread beats losses plus wear.','Hour-by-hour rule, day-ahead price pairs'],['O21,O23','Window, power, energy','P_q = min(P, (S_max − S_min)η/N), N = window length (h)\nS_res = S_min + P_q·N/η\nEligible hour: weekday, month in I-63, inside the window\nCapacity revenue = P_q × CAD/kW-yr','M1 §10; SAM merchant','P_q is the power the usable energy can hold for the whole window, and the stored reserve makes that promise deliverable.','Simplified accreditation'],['O24–O29,O34','Costs, revenue, lifetime','Capital: PV = DC·cost/Wdc + AC·cost/Wac; battery = E·cost/kWh + P·cost/kW\nCash flow CF_y = revenue − O&M − replacement − wear (wear cost × discharged MWh)\nBattery energy E_y = E(1 − fade)^k, k = y − 1 (or years since replacement); PV factor (1 − degradation)^(y − 1)\nDF_y = (1 + r)^(−y); NPV = −capital + Σ CF_y·DF_y\nLCOE = (PV capital + Σ PV O&M·DF)/Σ PV export·DF\nLCOS = (battery capital + Σ (O&M + replacement)·DF)/Σ discharged·DF (charging energy excluded)\nIncremental NPV = NPV(PV + battery) − NPV(PV only)','M2 2.13,2.17–2.21; SAM','Costs and energy are discounted at the same rate, which gives a constant-price (levelized) measure; NPV shows the value of the investment.','Later years rule dispatch'] ],1);
 
 const money=v=>new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',maximumFractionDigits:2}).format(v);
 function setupComparison(r){let on=r.p.battery.enabled==='yes';$('#compareDispatch').disabled=!on;$('#optWeek').disabled=true;$('#page15 table').hidden=true;$('#optStatus').textContent=on?'Battery enabled. Compare both methods with identical inputs and 24-hour price foresight.':'Unavailable: battery is disabled. Load a battery-enabled case or enable the battery.';$('#optGain').textContent='';}
@@ -1398,6 +1476,6 @@ $('#compareDispatch').onclick=()=>{if(!result||result.p.battery.enabled!=='yes')
 $('#optWeek').onchange=renderOptWeek;
 
 invalidate();updateDisabled();status();
-$('#page16 p').style.whiteSpace='pre-line';$('#page16 p').textContent='Battery operating rule (hour by hour; the first step that applies ends the hour).\n1. Variables: eta = sqrt(RTE); c = (Smax - S)/eta; d = (S - Sfloor)*eta; qualified capacity Pq = min(P, (Smax - Smin)*eta/N); reserve Sres = Smin + Pq*N/eta; Sfloor = Sres on an eligible day before the window opens, otherwise Smin.\n2. Daily plan (combined strategy only): rank the day hours by price, excluding eligible window hours; pair the k-th cheapest with the k-th most expensive; keep a pair only if p_high*RTE - p_low > wear cost and p_high > 0, up to I-59 pairs (0 = automatic: at most 12 and the usable duration in hours).\n3. Planned charge hour: charge from PV (the surplus above the export limit first), then from the grid if allowed.\n4. Negative price: store PV within the room and power limits (surplus strategy only: also import from the grid if allowed); remaining PV is curtailed when curtailment at negative price is on.\n5. PV above the export limit: charge the battery with the surplus.\n6. Planned discharge hour: discharge into export headroom down to Sfloor.\n7. Eligible capacity-window hour: discharge Pq into export headroom.\n8. Reserve recharge on an eligible day before the window while S < Sres: charge from PV, then from the grid if allowed.\n9. Surplus strategy only: otherwise sell stored energy into export headroom at non-negative prices, down to Sfloor.\n10. Otherwise idle. Update S = S + eta*(PV to battery + grid to battery) - battery to grid/eta. Optimized mode still uses a discretized daily look-ahead, not the exact optimizer of SAM.';
+
 </script></body>
 </html>
